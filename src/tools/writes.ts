@@ -39,7 +39,7 @@ export function registerWriteTools(server: McpServer, client: MitrClient) {
         steps: z.array(funnelStep).min(1).max(10),
         utmCampaign: z.string().max(120).optional().describe("Scope the funnel to one campaign link's utm_campaign key."),
       },
-      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
+      annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false },
     },
     async (args) =>
       runTool(async () => jsonResult(await client.post("/mcp/funnels", args)))
@@ -57,7 +57,7 @@ export function registerWriteTools(server: McpServer, client: MitrClient) {
         steps: z.array(funnelStep).min(1).max(10),
         utmCampaign: z.string().max(120).optional(),
       },
-      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+      annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
     },
     async ({ funnelId, ...body }) =>
       runTool(async () => jsonResult(await client.put(`/mcp/funnels/${funnelId}`, body)))
@@ -86,7 +86,7 @@ export function registerWriteTools(server: McpServer, client: MitrClient) {
         name: z.string().min(1).max(120).describe("Name for the campaign, e.g. 'Demo day 2026'."),
         destinationUrl: z.string().url().startsWith("https://").describe("Where scanners land. Must be https."),
       },
-      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
+      annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false },
     },
     async (args) =>
       runTool(async () => jsonResult(await client.post("/mcp/qr/campaigns", { ...args, destinationType: "url" })))
@@ -104,7 +104,7 @@ export function registerWriteTools(server: McpServer, client: MitrClient) {
         destinationUrl: z.string().url().startsWith("https://").optional(),
         status: z.enum(["active", "paused", "archived"]).optional(),
       },
-      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+      annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
     },
     async ({ campaignId, ...changes }) =>
       runTool(async () => {
@@ -123,7 +123,7 @@ export function registerWriteTools(server: McpServer, client: MitrClient) {
         campaignId: z.string().uuid(),
         label: z.string().min(1).max(120).describe("Where this code will be placed."),
       },
-      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
+      annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false },
     },
     async ({ campaignId, label }) =>
       runTool(async () => jsonResult(await client.post(`/mcp/qr/campaigns/${campaignId}/codes`, { label })))
@@ -140,7 +140,7 @@ export function registerWriteTools(server: McpServer, client: MitrClient) {
         eventTypes,
         isActive: z.boolean().optional().describe("Defaults to true."),
       },
-      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
+      annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true },
     },
     async (args) =>
       runTool(async () => jsonResult(withoutSecret(await client.post("/mcp/webhooks", args))))
@@ -158,7 +158,7 @@ export function registerWriteTools(server: McpServer, client: MitrClient) {
         eventTypes: eventTypes.optional(),
         isActive: z.boolean().optional(),
       },
-      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true },
+      annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: true },
     },
     async ({ endpointId, ...changes }) =>
       runTool(async () => {

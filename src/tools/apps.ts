@@ -38,7 +38,7 @@ export function registerAppTools(server: McpServer, client: MitrClient) {
             "Domain for web (e.g. 'example.com'); bundle ID for iOS/macOS; package name for Android; a free-form service name for server/desktop."
           ),
       },
-      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
+      annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false },
     },
     async ({ name, platformType, platformIdentifier }) =>
       runTool(async () => {
