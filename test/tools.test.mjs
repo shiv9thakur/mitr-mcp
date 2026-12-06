@@ -134,10 +134,11 @@ test("visitor-derived results are wrapped as untrusted data and cleaned of hidde
   assert.ok("untrusted_data" in JSON.parse(report.content[0].text));
 });
 
-test("every tool declares whether it writes; deletes are flagged destructive", () => {
+test("every tool declares whether it writes; every write is flagged destructive", () => {
   const { tools } = setup();
   const writes = new Set(["add_app", "create_funnel", "update_funnel", "delete_funnel", "create_qr_campaign", "update_qr_campaign", "add_qr_code", "create_webhook", "update_webhook", "delete_webhook"]);
-  const destructive = new Set(["delete_funnel", "delete_webhook"]);
+  // Anthropic connector review: destructiveHint: true for tools that modify or delete data.
+  const destructive = writes;
   for (const [name, t] of Object.entries(tools)) {
     assert.equal(t.annotations?.readOnlyHint, !writes.has(name), `${name} readOnlyHint`);
     assert.equal(t.annotations?.destructiveHint === true, destructive.has(name), `${name} destructiveHint`);
